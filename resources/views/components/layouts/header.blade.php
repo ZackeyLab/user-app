@@ -21,10 +21,12 @@
 
             {{-- ユーザー情報 --}}
             @auth
-                <div class="flex items-center gap-1">
-                    <x-lucide-circle-user-round class="size-4" />
-                    <p>{{ auth()->user()->name }}</p>
-                </div>
+                <x-ui.button href="{{ route('users.show', auth()->user()) }}" variant="surface">
+                    <div class="flex items-center gap-1">
+                        <x-lucide-circle-user-round class="size-4" />
+                        <p>{{ auth()->user()->name }}</p>
+                    </div>
+                </x-ui.button>
             @else
                 <x-ui.button :href="route('login')" variant="surface">
                     ログイン
