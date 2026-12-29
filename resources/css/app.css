@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import "./theme.css";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source inline("variant-{primary,surface,safe,caution,danger}-{fill,soft,line}");
+
+/* レスポンシブ */
+@theme {
+    --breakpoint-mobile: 40rem;
+    --breakpoint-wide: 60rem;
+
+    --container-wide: 50em;
+}
+
+/* Fill */
+@utility variant-primary-fill {@apply bg-primary-soft text-surface;}
+@utility variant-surface-fill {@apply bg-surface      text-primary border border-border;}
+@utility variant-safe-fill    {@apply bg-safe-soft    text-surface;}
+@utility variant-caution-fill {@apply bg-caution-soft text-surface;}
+@utility variant-danger-fill  {@apply bg-danger-soft  text-surface;}
+/* Soft */
+@utility variant-primary-soft {@apply bg-primary-bg text-primary;}
+@utility variant-surface-soft {@apply bg-surface    text-primary;}
+@utility variant-safe-soft    {@apply bg-safe-bg    text-safe;}
+@utility variant-caution-soft {@apply bg-caution-bg text-caution;}
+@utility variant-danger-soft  {@apply bg-danger-bg  text-danger;}
+/* Line */
+@utility variant-primary-line {@apply bg-primary-bg text-primary border border-primary;}
+@utility variant-surface-line {@apply bg-surface    text-primary border border-border;}
+@utility variant-safe-line    {@apply bg-safe-bg    text-safe    border border-safe;}
+@utility variant-caution-line {@apply bg-caution-bg text-caution border border-caution;}
+@utility variant-danger-line  {@apply bg-danger-bg  text-danger  border border-danger;}
