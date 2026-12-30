@@ -9,8 +9,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('profiles', function (Blueprint $table) {
-            $table->ulid('id')->primary();
-            $table->foreignUlid('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignUlid('user_id')->primary()
+                ->constrained('users')->cascadeOnDelete();
             $table->string('github_username')->nullable();
             $table->string('avatar')->nullable();
             $table->text('bio')->nullable();

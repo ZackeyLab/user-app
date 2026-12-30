@@ -48,13 +48,28 @@
 <div class="grid grid-cols-1 @wide:grid-cols-2 mobile:gap-2">
     @forelse ($users as $user)
         <x-ui.frame mobile>
-            <x-ui.title title="{{ $user->name }}" size="md" >
-                <a href="{{ route('users.show', $user) }}">
-                    <x-lucide-chevron-right class="size-6" />
-                </a>
-            </x-ui.title>
-            <div>
-                <p>{{ $user->email }}</p>
+            <div class=" w-full flex items-center gap-2">
+                {{-- サムネイル --}}
+                <div class="h-13 aspect-square rounded-full overflow-hidden bg-primary-bg shrink-0">
+                    @if ($user->profile()->firstOrNew()->url())
+                        <img
+                            src="{{ $user->profile()->firstOrNew()->url() }}"
+                            alt="{{ $user->name }}"
+                            class="size-13 object-cover rounded-full border border-border"
+                        >
+                    @else
+                        <x-lucide-circle-user-round class="size-13" />
+                    @endif
+                </div>
+                {{-- タイトル＋公開 --}}
+                <div class="flex-1 min-w-0 flex flex-col gap-2">
+                    <x-ui.title title="{{ $user->name }}" size="md" >
+                        <a href="{{ route('users.show', $user) }}">
+                            <x-lucide-chevron-right class="size-6" />
+                        </a>
+                    </x-ui.title>
+                    <p>{{ $user->email }}</p>
+                </div>
             </div>
         </x-ui.frame>
     @empty
