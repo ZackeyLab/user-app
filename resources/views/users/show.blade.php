@@ -107,7 +107,66 @@
 {{-- ======================================== --}}
 
 <x-ui.frame mobile>
-    ここに統計が来る予定です
+    <x-ui.title title="プロフィール設定" size="md" icon="user" />
+    @can('update', $user)
+        <form
+            method="POST"
+            action="{{ route('profile.update', $user) }}"
+            enctype="multipart/form-data"
+            class="flex flex-col gap-2"
+        >
+            @csrf
+            @method('PATCH')
+
+            {{-- プロフィール画像 --}}
+            <x-form.image
+                name="avatar"
+                label="プロフィール画像"
+                :preview="$profile->avatar ? route('profile.file', $profile) : null"
+            />
+
+            {{-- ひとこと --}}
+            <x-form.input
+                name="bio"
+                label="ひとこと"
+                :value="old('bio', $profile->bio)"
+                maxlength="200"
+            />
+
+            {{-- GitHub --}}
+            <x-form.input
+                name="github_username"
+                label="GitHubアカウント"
+                :value="old('github_username', $profile->github_username)"
+                placeholder="username"
+            />
+
+            <x-ui.button type="submit">
+                保存
+            </x-ui.button>
+        </form>
+    @else
+        <div class="grid grid-cols-1 gap-2">
+            <div class="flex flex-col">
+                <p class="text-sm text-primary-soft">プロフィール画像</p>
+                @if($profile?->avatar)
+                            <img
+                                src="{{ route('profile.file', $profile) }}"
+                                alt="{{ $user->name }}"
+                                class="size-32 object-cover rounded-full border border-border"
+                            >
+                @else
+                    <div class="size-32 rounded-full border border-border"></div>
+                @endif
+            </div>
+            <x-ui.content title="ひとこと">
+                {{ $profile->bio ? $profile->bio : '未設定' }}
+            </x-ui.content>
+            <x-ui.content title="GitHubアカウント">
+                {{ $profile->github_username ? $profile->github_username : '未設定' }}
+            </x-ui.content>
+        </div>
+    @endcan
 </x-ui.frame>
 
 {{-- ======================================== --}}

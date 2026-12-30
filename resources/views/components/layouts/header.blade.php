@@ -14,19 +14,47 @@
         </a>
 
         
-        <div class="flex items-center gap-2">
+        <div class="flex items-center">
 
             {{-- ナビゲーション --}}
-            <x-layouts.nav class="hidden mobile:flex" />
+            <x-layouts.nav class="hidden mobile:flex border-r border-border pr-4 mr-4" />
 
             {{-- ユーザー情報 --}}
             @auth
-                <x-ui.button href="{{ route('users.show', auth()->user()) }}" variant="surface">
-                    <div class="flex items-center gap-1">
-                        <x-lucide-circle-user-round class="size-4" />
+                <div x-data="{ open: false }" class="relative">
+                    <button
+                        type="button"
+                        @click="open = !open"
+                        class="flex items-center"
+                    >
+                        <img
+                            src="{{ auth()->user()->profile?->avatar
+                                ? route('profile.file', auth()->user()->profile)
+                                : null }}"
+                            alt="{{ auth()->user()->name }}"
+                            class="size-8 object-cover rounded-full border border-border"
+                        >
+                    </button>
+                    <div
+                        x-show="open"
+                        x-cloak
+                        @click.outside="open = false"
+                        class="absolute right-0 top-full z-50 min-w-48 variant-surface-fill rounded-lg flex flex-col gap-2 px-4 py-2"
+                    >
                         <p>{{ auth()->user()->name }}</p>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+
+                            <button
+                                type="submit"
+                                class="w-full flex justify-center items-center gap-2 px-3 py-1 variant-primary-fill rounded-lg"
+                            >
+                                <x-lucide-log-out class="size-4" />
+                                ログアウト
+                            </button>
+                        </form>
                     </div>
-                </x-ui.button>
+                </div>
             @else
                 <x-ui.button :href="route('login')" variant="surface">
                     ログイン

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -23,8 +24,8 @@ class UserController extends Controller
     public function show(User $user): View
     {
         Gate::authorize('view', $user);
-
-        return view('users.show', compact('user'));
+        $profile = $user->profile()->firstOrNew();
+        return view('users.show', compact('user', 'profile'));
     }
 
     public function store(StoreRequest $request): RedirectResponse
@@ -33,7 +34,11 @@ class UserController extends Controller
 
         $validated = $request->validated();
 
-        $user = User::create($validated);
+        $user = DB::transaction(function () use ($validated) {
+            $user = User::create($validated);
+            $user->profile()->create();
+            return $user;
+        });
 
         return redirect()->route('users.show', $user)
             ->with('success', 'ユーザーを作成しました。');
