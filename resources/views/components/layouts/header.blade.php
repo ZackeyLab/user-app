@@ -21,19 +21,25 @@
 
             {{-- ユーザー情報 --}}
             @auth
+                @php
+                    $user = auth()->user();
+                    $profile = $user->profile;
+                @endphp
                 <div x-data="{ open: false }" class="relative">
                     <button
                         type="button"
                         @click="open = !open"
                         class="flex items-center"
                     >
-                        <img
-                            src="{{ auth()->user()->profile?->avatar
-                                ? route('profile.file', auth()->user()->profile)
-                                : null }}"
-                            alt="{{ auth()->user()->name }}"
-                            class="size-8 object-cover rounded-full border border-border"
-                        >
+                        @if ($profile?->url())
+                            <img
+                                src="{{ $profile->url() }}"
+                                alt="{{ $user->name }}"
+                                class="size-8 object-cover rounded-full border border-border"
+                            >
+                        @else
+                            <x-lucide-circle-user-round class="size-8" />
+                        @endif
                     </button>
                     <div
                         x-show="open"
@@ -41,7 +47,7 @@
                         @click.outside="open = false"
                         class="absolute right-0 top-full z-50 min-w-48 variant-surface-fill rounded-lg flex flex-col gap-2 px-4 py-2"
                     >
-                        <p>{{ auth()->user()->name }}</p>
+                        <p>{{ $user->name }}</p>
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
 

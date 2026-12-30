@@ -4,7 +4,11 @@
 {{-- Top --}}
 {{-- ======================================== --}}
 <x-slot:top>
-
+    <a href="{{ route('users.index') }}" 
+        class="flex justify-center items-center gap-2 text-primary-soft mr-auto">
+        <x-lucide-chevron-left class="size-4" />
+        <p>一覧に戻る</p>
+    </a>
     <x-ui.title title="ユーザー詳細" icon="user-round" size="lg"/>
 
 </x-slot>
@@ -108,6 +112,7 @@
 
 <x-ui.frame mobile>
     <x-ui.title title="プロフィール設定" size="md" icon="user" />
+
     @can('update', $user)
         <form
             method="POST"
@@ -118,14 +123,12 @@
             @csrf
             @method('PATCH')
 
-            {{-- プロフィール画像 --}}
             <x-form.image
                 name="avatar"
                 label="プロフィール画像"
-                :preview="$profile->avatar ? route('profile.file', $profile) : null"
+                :preview="$profile->url()"
             />
 
-            {{-- ひとこと --}}
             <x-form.input
                 name="bio"
                 label="ひとこと"
@@ -133,7 +136,6 @@
                 maxlength="200"
             />
 
-            {{-- GitHub --}}
             <x-form.input
                 name="github_username"
                 label="GitHubアカウント"
@@ -146,24 +148,29 @@
             </x-ui.button>
         </form>
     @else
-        <div class="grid grid-cols-1 gap-2">
-            <div class="flex flex-col">
-                <p class="text-sm text-primary-soft">プロフィール画像</p>
-                @if($profile?->avatar)
-                            <img
-                                src="{{ route('profile.file', $profile) }}"
-                                alt="{{ $user->name }}"
-                                class="size-32 object-cover rounded-full border border-border"
-                            >
+        <div class="flex flex-col gap-2">
+            <div class="flex flex-col gap-1">
+                <p class="text-sm text-primary-soft">
+                    プロフィール画像
+                </p>
+
+                @if ($profile->url())
+                    <img
+                        src="{{ $profile->url() }}"
+                        alt="{{ $user->name }}"
+                        class="size-32 object-cover rounded-full border border-border"
+                    >
                 @else
-                    <div class="size-32 rounded-full border border-border"></div>
+                    <x-lucide-circle-user-round class="size-32" />
                 @endif
             </div>
+
             <x-ui.content title="ひとこと">
-                {{ $profile->bio ? $profile->bio : '未設定' }}
+                {{ $profile->bio ?: '未設定' }}
             </x-ui.content>
+
             <x-ui.content title="GitHubアカウント">
-                {{ $profile->github_username ? $profile->github_username : '未設定' }}
+                {{ $profile->github_username ?: '未設定' }}
             </x-ui.content>
         </div>
     @endcan

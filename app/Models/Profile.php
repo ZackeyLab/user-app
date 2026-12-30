@@ -14,7 +14,7 @@ class Profile extends Model
     protected $primaryKey = 'user_id';
     public $incrementing = false;
     protected $keyType = 'string';
-    
+
     protected $fillable = [
         'avatar',
         'bio',
@@ -24,5 +24,16 @@ class Profile extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+    
+    // ================================================================
+    // URL
+    // ================================================================
+
+    public function url(): ?string
+    {
+        return $this->avatar
+            ? route('profile.file', $this)
+            : null;
     }
 }
